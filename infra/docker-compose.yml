@@ -1,0 +1,25 @@
+services:
+  cache-service:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_datos:/data
+    restart: unless-stopped
+
+  db-service:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: usuario_uleam
+      POSTGRES_PASSWORD: clave_uleam
+      POSTGRES_DB: bd_integracion
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_datos:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  redis_datos:
+  postgres_datos:
